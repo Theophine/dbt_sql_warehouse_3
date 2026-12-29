@@ -1,0 +1,30 @@
+
+version: 2
+
+models:
+    - name: bronze_products
+      description: "A starter dbt model"
+
+      data_tests:
+        - dbt_utils.equal_rowcount:
+            arguments:
+              compare_model: ref('bronze_practice')
+
+
+
+      columns:
+          - name: id
+            description: "The primary key for this table" 
+            tests: 
+                - unique
+                - not_null
+
+
+    - name: my_second_dbt_model
+      description: "A starter dbt model"
+      columns:
+          - name: id
+            description: "The primary key for this table"
+            tests:
+                - unique
+                - not_null

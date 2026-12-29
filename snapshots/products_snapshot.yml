@@ -1,0 +1,10 @@
+snapshots:
+  - name: products_snapshot
+    relation: source('dbo', 'products')
+    config:
+      schema: snapshots
+      database: dbt_dev_warehouse_3
+      unique_key: id
+      strategy: timestamp
+      updated_at: created_at
+     
