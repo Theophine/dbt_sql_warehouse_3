@@ -2,7 +2,7 @@
 sources:
   - name: dbo
     database: |
-      "{{ env_var('DBT_DATABASE')}}"
+      {{ env_var('DBT_DATABASE')}}
     schema: dbo
 
   
