@@ -1,0 +1,18 @@
+
+unit_tests:
+  - name: order_amt_unit_test_silver_model
+    description: "Check that the order amount logic is correct"
+    model: silver_orders
+    given:
+      - input: ref("bronze_orders")
+        format: dict
+        rows:
+          - {id: 1, quantity: 2, unit_price: 3}
+          - {id: 2, quantity: 5, unit_price: 3}
+          - {id: 3, quantity: 10, unit_price: 3}
+    expect:
+        format: dict
+        rows:
+          - {id: 1, order_amount: 6}
+          - {id: 2, order_amount: 15}
+          - {id: 3, order_amount: 30}

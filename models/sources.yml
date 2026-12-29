@@ -1,0 +1,86 @@
+
+sources:
+  - name: dbo
+    database: dbt_dev_warehouse_3 
+    schema: dbo
+
+  
+    tables:
+      - name: orders 
+        description: This is the orders table 
+        config:
+          freshness: # default freshness for all tables
+            warn_after: {count: 365, period: day}
+          loaded_at_field: created_at
+
+        columns:
+          - name: user_id
+            description: This is the user  order id
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: ref('orders')
+                    field: id
+          
+          - name: quantity 
+            description: this is the quantity column of the orders 
+            data_tests:
+              - non_negative:
+                  config: 
+                    severity: warn
+
+          - name: product_id
+            description: This is the product_id in the orders table 
+            data_tests:
+              - unique:
+                  config: 
+                    severity: warn
+                    where: "product_id > 0"
+              
+
+      - name: products
+        description: this is the products table
+        config:
+          freshness: # default freshness for all tables
+            warn_after: {count: 365, period: day}
+          loaded_at_field: created_at
+
+        columns:
+          - name: id
+            description: This is the ID column of the source product table
+            data_tests:
+              - unique
+              - not_null
+
+      - name: reviews
+        config:
+          freshness: # default freshness for all tables
+            warn_after: {count: 365, period: day}
+          loaded_at_field: created_at
+
+
+        columns:
+          - name: id
+            description: This is the order id
+            data_tests:
+              - unique
+              - not_null
+
+      - name: users
+        config:
+          freshness: # default freshness for all tables
+            warn_after: {count: 365, period: day}
+          loaded_at_field: created_at
+        
+        columns:
+          - name: id
+            description: This is the user id
+            data_tests:
+              - unique
+              - not_null
+              
+            
+
+
+
