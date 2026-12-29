@@ -3,4 +3,6 @@ select
 from 
 {{ ref("bronze_orders")}}
 
-{{ 'man' }}
+{{ True }}
+
+{{ true }}
